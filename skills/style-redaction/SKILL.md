@@ -1,7 +1,7 @@
 ---
 name: style-redaction
 description: "Règle de rédaction, français ou anglais, à appliquer dès qu'un texte destiné à être lu est produit ou relu. Fixe d'abord le périmètre, quelle zone du projet s'écrit dans quelle langue, parce que la prose et les identifiants du code ne suivent pas la même règle. Impose ensuite un ton direct et supprime les marqueurs de texte généré par IA (tiret cadratin, em dash, point-virgule, rythme ternaire, \"ce n'est pas X c'est Y\", crucial, delve, robuste, seamless, participes présents décoratifs). À charger AVANT d'écrire. Se déclenche sur : rédiger, écrire ou reformuler un document, une doc, un README, un rapport, une analyse, une synthèse, un article, un post, un mail, une note, une description, du contenu. Aussi sur : humaniser, déslopifier, \"ça fait trop IA\", \"rends ça plus naturel\", \"relis mon texte\", \"corrige le style\", ton, tournure, write, rewrite, proofread. Et sur la langue : \"en quelle langue j'écris\", \"le code est en français\", \"ce projet est en anglais\"."
-version: 1.3.0
+version: 1.4.0
 author: fullya99
 license: MIT
 platforms: [linux, macos, windows]
