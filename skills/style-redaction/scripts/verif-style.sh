@@ -11,7 +11,8 @@
 # puis dans le premier .md du meme repertoire qui porte le marqueur
 # <!-- style-redaction -->, en remontant les repertoires. A defaut il devine
 # fichier par fichier en comptant les mots outils. Une langue inconnue n'est
-# pas controlee.
+# pas controlee. Un .style-redaction.yml pose plus bas, entre le repertoire
+# courant et un fichier, donne la langue de sa zone et l'emporte pour ce fichier.
 #
 # Le script attrape ce qui se detecte sans comprendre le texte : ponctuation,
 # vocabulaire, formules toutes faites. Le rythme des phrases et le rythme
@@ -114,6 +115,22 @@ langue_config() {
   return 0
 }
 
+# Langue d'une zone : un .style-redaction.yml pose entre le fichier et le repertoire
+# courant l'emporte sur la langue du projet, pour ce fichier seulement. Un depot en
+# francais qui fabrique un livrable en anglais le declare a la racine du livrable.
+langue_zone() { # <fichier>
+  local d
+  d="$(dirname "$1")"
+  while [ -n "$d" ] && [ "$d" != "." ] && [ "$d" != "/" ]; do
+    if [ -f "$d/.style-redaction.yml" ]; then
+      sed -n 's/^[[:space:]]*prose[[:space:]]*:[[:space:]]*\([a-zA-Z-]*\).*/\1/p' "$d/.style-redaction.yml" | head -1
+      return 0
+    fi
+    d="$(dirname "$d")"
+  done
+  return 0
+}
+
 # Repli quand rien n'est declare : on compte les mots outils des deux langues.
 # Grossier, mais suffisant sur de la prose, et le code est deja retire.
 langue_devinee() {
@@ -196,7 +213,11 @@ CONTROLES=0
 
 for f in $(fichiers | sort); do
   AVANT=$ALERTES
-  if [ -n "$DECLAREE" ]; then
+  ZONE=""
+  [ "$LANGUE" = auto ] && ZONE="$(langue_zone "$f")"
+  if [ -n "$ZONE" ]; then
+    LF="$ZONE"
+  elif [ -n "$DECLAREE" ]; then
     LF="$DECLAREE"
   else
     LF="$(langue_devinee "$f")"
